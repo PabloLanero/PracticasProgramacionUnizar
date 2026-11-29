@@ -11,3 +11,6 @@ practica3/.vscode
 
 # Otros binarios
 *.out
+
+# Datos
+practica6/data/*.txt
