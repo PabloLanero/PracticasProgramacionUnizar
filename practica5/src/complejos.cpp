@@ -26,45 +26,78 @@
 #include <cmath> // Para hayar la raiz cuadrada del vector
 using namespace std;
 const unsigned CANTIDAD_COMPLEJOS = 6;
-struct complejo
+
+/**
+ * Estructura que representa un numero complejo, formado por parte Real y la parte Imaginaria
+ */
+struct Complejo
 {
     double parteReal, parteImaginaria;
 };
 
-void imprimirComplejo(const complejo comp){
-    cout << fixed << setprecision(2) << comp.parteReal;
-    if (comp.parteImaginaria >= 0){
-        cout << '+';
-    }
-    cout << fixed << setprecision(2) << comp.parteImaginaria<<'i';
+/**
+ * Pre: Pide un numero complejo
+ * Post: Imprimira por pantalla el numero complejo
+ */
+void imprimirComplejo(const Complejo &complejo){
+    cout << noshowpos << fixed << setprecision(2) << complejo.parteReal;
+    cout << showpos << complejo.parteImaginaria<<'i';
 }
 
-double calcularModulo(const complejo complejo){
+/**
+ * Pre: Pide un complejo
+ * Post: Devolver el modulo calculado del numero complejo
+ */
+double calcularModulo(const Complejo &complejo){
     return sqrt(complejo.parteReal*complejo.parteReal + complejo.parteImaginaria*complejo.parteImaginaria);
 }
 
-struct intervalo
+/**
+ * Estructura que representa un intervalo entre x e y
+ */
+struct Intervalo
 {
     double x, y;
     double distancia;
 };
 
-void pedirDatos(intervalo &tramo){
+/**
+ * Pre: Solicita una estructura de un intervalo
+ * Post: Este metodo pedira al usuario un intervalo entre dos numeros asegurandose de que el primero sea menor que el segundo,
+ * añadira los valores a la estructura solicitada y 
+ */
+void pedirDatos(Intervalo &tramo){
     do{
         cout << "Introduce los límites del intervalo (x < y): ";
         cin >> tramo.x;
         cin >> tramo.y;
-    }while(tramo.x > tramo.y);
-    tramo.distancia = abs(tramo.x) + abs(tramo.y);
+    }while(tramo.x >= tramo.y);
+    tramo.distancia = tramo.y - tramo.x;
 };
 
-void generarComplejos(complejo complejos[], const intervalo tramo){
-    cout << "Números complejos generados: " << endl;
+/**
+ * Pre: «tramo» contiene un intervalo válido con tramo.x < tramo.y y
+ *      tramo.distancia = tramo.y - tramo.x.
+ * Post: Rellena el vector «complejos» con CANTIDAD_COMPLEJOS números complejos
+ *       cuyas partes real e imaginaria se generan aleatoriamente en [tramo.x, tramo.y].
+ */
+void generarComplejos(Complejo complejos[], const Intervalo &tramo){
     for(unsigned i = 0; i < CANTIDAD_COMPLEJOS; i++){
         double parteReal = tramo.x + (double(rand())/ RAND_MAX) * tramo.distancia;
         double parteImaginaria = tramo.x + (double(rand())/ RAND_MAX) * tramo.distancia;
         complejos[i].parteReal = parteReal;
         complejos[i].parteImaginaria = parteImaginaria;
+    }
+};
+
+/**
+ * Pre: «complejos» contiene CANTIDAD_COMPLEJOS números complejos.
+ * Post: Muestra por pantalla los CANTIDAD_COMPLEJOS números complejos del vector
+ *       separados por comas.
+ */
+void imprimir(const Complejo complejos[]){
+    cout << "Números complejos generados: " << endl;
+    for(unsigned i = 0; i < CANTIDAD_COMPLEJOS; i++){
         imprimirComplejo(complejos[i]);
         if(i != CANTIDAD_COMPLEJOS -1){
             cout << ", ";
@@ -74,49 +107,58 @@ void generarComplejos(complejo complejos[], const intervalo tramo){
 };
 
 /**
- * Asumimos que NO esta ordenado el vector de entrada
+ * Pre: «complejos» contiene CANTIDAD_COMPLEJOS números complejos (CANTIDAD_COMPLEJOS > 0).
+ * Post: Asigna a «mayor» el número complejo de «complejos» con mayor módulo y a
+ *       «menor» el de menor módulo.
  */
-void buscarComplejoMayoryMenorModulo(const complejo complejos[]){
+void buscarComplejoMayoryMenorModulo(const Complejo complejos[], Complejo &mayor, Complejo &menor){
     unsigned indiceMayorModulo= 0, indiceMenorModulo = 0 ;
     double moduloBase = calcularModulo(complejos[0]);
     double mayorModulo = moduloBase, menorModulo = moduloBase;
     for (unsigned i = 1; i < CANTIDAD_COMPLEJOS; i++){
         double moduloComplejo = calcularModulo(complejos[i]);
-        // Comprobamos si es mayor
         if(mayorModulo < moduloComplejo){
+            // Comprobamos si es mayor
             indiceMayorModulo = i;
             mayorModulo = moduloComplejo;
-        }
-        // Comprovamos si es menor
-        if(menorModulo > moduloComplejo){
+        } else if(menorModulo > moduloComplejo){
+            // Comprovamos si es menor
             indiceMenorModulo = i;
             menorModulo = moduloComplejo;
         }
     }
-    cout << "Números complejos de mayor y menor módulo, respectivamente: " << endl;
-    imprimirComplejo(complejos[indiceMayorModulo]);
-    cout << " y ";
-    imprimirComplejo(complejos[indiceMenorModulo]);
-    cout << endl;
+    mayor = complejos[indiceMayorModulo];
+    menor = complejos[indiceMenorModulo];
 }
 
-void sumarComplejos(complejo complejos[]){
-    complejo resultado = complejos[0];
+/**
+ * Pre: «complejos» contiene CANTIDAD_COMPLEJOS números complejos (CANTIDAD_COMPLEJOS > 0).
+ * Post: Devuelve el número complejo resultante de sumar todos los elementos de «complejos».
+ */
+Complejo sumarComplejos(Complejo complejos[]){
+    Complejo resultado = complejos[0];
     for (unsigned i = 1; i < CANTIDAD_COMPLEJOS; i++){
         resultado.parteReal += complejos[i].parteReal;
         resultado.parteImaginaria += complejos[i].parteImaginaria;
     }
-    cout << "Suma:" << endl;
-    imprimirComplejo(resultado);
-    cout << endl;
+    return resultado;
 }
 
 int main() {
-    intervalo tramo;
-    complejo vectorComplejos[CANTIDAD_COMPLEJOS];
+    Intervalo tramo;
+    Complejo vectorComplejos[CANTIDAD_COMPLEJOS];
     pedirDatos(tramo);
     generarComplejos(vectorComplejos, tramo);
-    buscarComplejoMayoryMenorModulo(vectorComplejos);
-    sumarComplejos(vectorComplejos);
+    imprimir(vectorComplejos);
+    Complejo mayorComplejo, menorComplejo;
+    buscarComplejoMayoryMenorModulo(vectorComplejos, mayorComplejo, menorComplejo);
+    cout << "Números complejos de mayor y menor módulo, respectivamente: " << endl;
+    imprimirComplejo(mayorComplejo);
+    cout << " y ";
+    imprimirComplejo(menorComplejo);
+    cout << endl << endl;
+    cout << "Suma:" << endl;
+    imprimirComplejo(sumarComplejos(vectorComplejos));
+    cout << endl;
     return 0;
 }

@@ -1,7 +1,7 @@
 /******************************************************************************
  * Programación 1. Práctica 5
  * Autores: Miguel Ángel Latre y Rafael Tolosana
- * Modificado por: ¡¡¡PON AQUÍ TU NOMBRE!!!
+ * Modificado por: Pablo Lanero Perez
  * Resumen: Fichero de implementación del módulo principal del programa que 
  *          manipula imágenes BMP en la 5ª práctica.
  * Nota: El código de este programa está repartido en varios módulos.
@@ -20,7 +20,11 @@
 #include <string>
 #include "imagen-bmp.hpp"
 using namespace std;
-
+/**
+ * Pre: Fichero procesado en BMP
+ * Post: Este metodo leera los valores de cada pixel y hara la operacion de 
+ * 255 - Valor del pixel para aplicar el filtro de negativizar la imagen
+ */
 void Negativizar(Imagen &imagen){
     for(unsigned i = 0; i < imagen.alto; i++){
         for(unsigned j = 0; j < imagen.ancho; j++){
@@ -31,9 +35,16 @@ void Negativizar(Imagen &imagen){
     }
 }
 
+/**
+ * Pre: Fichero procesado en formato BMP
+ * Post: En este metodo se cambiara los valores de los pixel de la siguiente forma:
+ * Rojo     <- Verde
+ * Verde    <- Azul
+ * Azul     <- Rojo
+ */
 void Permutar(Imagen &imagen){
-    for(unsigned i = 0; i < imagen.ancho; i++){
-        for(unsigned j = 0; j < imagen.alto; j++){
+    for(unsigned i = 0; i < imagen.alto; i++){
+        for(unsigned j = 0; j < imagen.ancho; j++){
             char aux = imagen.pixels[i][j].rojo;
             imagen.pixels[i][j].rojo = imagen.pixels[i][j].verde;
             imagen.pixels[i][j].verde = imagen.pixels[i][j].azul;
@@ -42,17 +53,28 @@ void Permutar(Imagen &imagen){
     }
 }
 
+/**
+ * Pre: Fichero procesado en formato BMP
+ * Post: En este metodo se intercambia de posicion los valores de los pixeles,
+ * dando un efecto de rotacion
+ */
 void Rotar(Imagen &imagen){
     for(unsigned i = 0; i < imagen.alto; i++){
         for(unsigned j = 0; j < imagen.ancho/2; j++){
             Pixel aux = imagen.pixels[i][j];
-            imagen.pixels[i][j] = imagen.pixels[imagen.ancho -1 - i][imagen.alto -1 -j];
-            imagen.pixels[imagen.ancho -1 - i][imagen.alto -1 -j] = aux;
+            imagen.pixels[i][j] = imagen.pixels[imagen.alto -1 - i][imagen.ancho -1 -j];
+            imagen.pixels[imagen.alto -1 - i][imagen.ancho -1 -j] = aux;
         }
     }
 }
 
-void EscribirMenu(Imagen &imagen){
+/**
+ * Pre: Fichero procesado en formato bmp
+ * Post: Este metodo escribira el menu para poder interaacturar con el usuario
+ * y devolvera true si ha realizado una accion dentro de las opciones, en caso de no 
+ * haber realizado ninguna opcion, devolvera false
+ */
+bool EscribirMenuYComprobarAccion(Imagen &imagen){
     char opcion;
     cout << "Escriba una opción (N - negativizar; P - permutar; R - rotar): ";
     cin >> opcion;
@@ -69,7 +91,9 @@ void EscribirMenu(Imagen &imagen){
             break;
         default:
             cout << "Opcion desconocida" << endl;
+            return false;
     }
+    return true;
 }
 
 /* 
@@ -97,11 +121,13 @@ int main() {
          * el enunciado de la práctica. Lo ideal es que haya invocaciones a
          * funciones que realicen esas manipulaciones.
          */
-        EscribirMenu(img);
-        string nombreFicheroDestino;
-        cout << "Escriba el nombre de un fichero BMP: ";
-        cin >> nombreFicheroDestino;
-        guardarImagen(nombreFicheroDestino, img);
+        if(EscribirMenuYComprobarAccion(img)){
+
+            string nombreFicheroDestino;
+            cout << "Escriba el nombre del fichero destino: ";
+            cin >> nombreFicheroDestino;
+            guardarImagen(nombreFicheroDestino, img);
+        }
         return 0;
     } else {
         return 1;
