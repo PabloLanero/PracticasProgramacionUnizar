@@ -1,7 +1,7 @@
 ﻿/******************************************************************************
  * Programación 1. Práctica 6
  * Autores: Miguel Ángel Latre
- * Modificado por: ¡¡¡PON AQUÍ TU NOMBRE!!!
+ * Modificado por: Pablo Lanero Perez
  * Resumen: Fichero de interfaz «parada-programada.hpp» de un módulo para
  *          trabajar con registros que representan paradas programadas de
  *          trenes en una estación.
@@ -20,6 +20,11 @@ struct ParadaProgramada {
     // una parada programada de un tren en una estación: el código del
     // servicio, la hora de llegada, la hora de salida, el código de la
     // estación y el orden de parada.
+    string codigoServicio;
+    unsigned horaLlegada;
+    unsigned horaSalida;
+    unsigned codigoEstacion;
+    unsigned ordenParada;
 };
 
 

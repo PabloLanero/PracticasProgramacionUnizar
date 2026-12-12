@@ -1,5 +1,3 @@
-.vscode
-
 # Ejecutables compilados (sin extensión) en las prácticas
 practica1/*
 !practica1/*.*
