@@ -11,9 +11,16 @@ datos-pruebas:           src/1-datos-pruebas.cpp src/pedir-directorio.hpp | bin 
 contar-paradas: build/2-contar-paradas.o build/parada-programada.o build/estacion.o build/pedir-directorio.o | bin
 	g++ -g      build/2-contar-paradas.o build/parada-programada.o build/estacion.o build/pedir-directorio.o -o bin/contar-paradas
 
-paradas-por-estacion: 
-	@echo Tienes que escribir las reglas para compilar el programa usos-por-usuario
-	@exit /b 1
+#«3-paradas-por-estacion»
+#«parada-programada»
+#«estacion»
+#«pedir-directorio»
+
+paradas-por-estacion: build/3-paradas-por-estacion.o build/parada-programada.o build/estacion.o build/pedir-directorio.o | bin
+	g++ -g 			  build/3-paradas-por-estacion.o build/parada-programada.o build/estacion.o build/pedir-directorio.o -o bin/paradas-por-estacion
+
+build/3-paradas-por-estacion.o: src/3-paradas-por-estacion.cpp | build
+	g++ -g -Wall -Wextra -c src/3-paradas-por-estacion.cpp -o build/3-paradas-por-estacion.o
 
 itinerario: 
 	@echo Tienes que escribir las reglas para compilar el programa itinerario
@@ -37,6 +44,7 @@ bin:
 build:
 	mkdir build
 
+
 test-dirs:
 ifeq ($(OS),Windows_NT)
 	if not exist data\test-10 mkdir data\test-10
@@ -44,6 +52,7 @@ ifeq ($(OS),Windows_NT)
 else
 	mkdir -p data/test-10
 	mkdir -p data/test-200
+	mkdir -p build/tarea3
 endif
 
 clean:

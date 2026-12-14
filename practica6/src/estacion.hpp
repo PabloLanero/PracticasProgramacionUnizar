@@ -23,6 +23,11 @@ struct Estacion {
     // Define los campos necesarios para representar los siguientes datos de
     // una estación: su código numérico, nombre, latitud, longitud,
     // accesibilidad y número de paradas programadas.
+    unsigned codigo;
+    string nombre;
+    string latitud;
+    string longitud;
+    char accesibilidad;
 };
 
 
