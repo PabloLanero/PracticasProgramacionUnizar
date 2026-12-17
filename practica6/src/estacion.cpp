@@ -2,26 +2,34 @@
 #include <string>
 #include "estacion.hpp"
 #include <fstream>
+#include <iomanip>
 using namespace std;
 
 void leerEstaciones(const string nombreFichero,
                     Estacion estaciones[], 
                     unsigned &numEstaciones, 
                     bool &lecturaOk){
-    fstream f(nombreFichero);
+    ifstream f(nombreFichero);
     numEstaciones = 0;
     lecturaOk = false;
     if(f.is_open()){
         char delimitador;
-        while(!f.eof() && numEstaciones < MAX_NUM_ESTACIONES){
+        string saltarCabecera;
+        getline(f, saltarCabecera);
+        bool finDeArchivo = true;
+        while( finDeArchivo && numEstaciones < MAX_NUM_ESTACIONES){
             f >> estaciones[numEstaciones].codigo >> delimitador;
             getline(f, estaciones[numEstaciones].nombre, ',');
             getline(f, estaciones[numEstaciones].latitud, ',');
             getline(f, estaciones[numEstaciones].longitud, ',');
             f >> estaciones[numEstaciones].accesibilidad;
             numEstaciones++;
+            getline(f, saltarCabecera);
+            finDeArchivo = !f.eof();
         }
         lecturaOk = true;
+    }else{
+        cerr << "El nombre del fichero no existe " << endl;
     }
 }
 
@@ -34,7 +42,7 @@ void intercambiar(Estacion &estacion1, Estacion &estacion2){
 
 
 void mostrar(const Estacion estacion){
-    
+    cout << setw(10) << right << estacion.paradasProgramadas << setw(10) << right << estacion.codigo << " " << left << estacion.nombre;
 }
 
 void buscarEstacion(const string nombreFichero, 
@@ -45,6 +53,7 @@ void buscarEstacion(const string nombreFichero,
     Estacion estaciones[MAX_NUM_ESTACIONES];
     unsigned cantidadEstaciones;
     leerEstaciones(nombreFichero, estaciones,cantidadEstaciones, lecturaOk);
+    
     unsigned contador = 0;
     encontrado = false;
     while(contador < cantidadEstaciones && !encontrado){

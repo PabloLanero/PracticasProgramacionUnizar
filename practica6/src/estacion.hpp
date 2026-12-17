@@ -28,6 +28,7 @@ struct Estacion {
     string latitud;
     string longitud;
     char accesibilidad;
+    unsigned paradasProgramadas = 0;
 };
 
 

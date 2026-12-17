@@ -30,9 +30,7 @@ using namespace std;
  *       el intento de lectura y «false» en caso contrario.
  */
 bool leerParadaProgramada(istream &f, ParadaProgramada &parada){
-    if (f.eof()){
-        return false;
-    }
+    
     // Codigo servicio
     getline(f,parada.codigoServicio, ',');
     // Hora llegada
@@ -54,9 +52,9 @@ bool leerParadaProgramada(istream &f, ParadaProgramada &parada){
 
     // orden de la parada
     f >> parada.ordenParada ;
-
+    
     // Si todo ha ido bien
-    return true;
+    return !f.eof();
 }
 
 
@@ -79,6 +77,7 @@ void contarParadasProgramadas(const string rutaFichero,
                               unsigned paradasProgramadasPorHora[], 
                               bool &lecturaOk){
     ifstream f(rutaFichero);
+    lecturaOk = false;
     if(f.is_open()){
         ParadaProgramada parada;
         // Nos saltamos la cabecera
